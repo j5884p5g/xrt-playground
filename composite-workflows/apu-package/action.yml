@@ -1,0 +1,35 @@
+name: 'Apu Package'
+description: 'Mock Apu Package'
+inputs:
+  pipeline:
+    required: true
+  workspace:
+    required: true
+  buildNumber:
+    required: true
+  apuPackage:
+    required: true
+  release:
+    required: true
+  accessToken:
+    required: true
+  github-server-url:
+    required: true
+  appConfig:
+    required: true
+  appConfig1:
+    required: true
+  appConfig2:
+    required: true
+  appConfig3:
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        # In the real workflow, the PR is checked out to ${{ github.workspace }}/${{ github.run_number }}
+        # The workspace input is ${{ github.workspace }}
+        # So it probably does something like:
+        cd ${{ inputs.workspace }}/${{ github.run_number }}
+        ./build/build.sh -opt -ci

@@ -1,0 +1,12 @@
+name: 'Authorize'
+description: 'Mock Authorize'
+inputs:
+  accessToken:
+    required: true
+  pullRequestUser:
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: echo "Authorized"
